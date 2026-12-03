@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store
+*.log
+*.nrrd
+*.nhdr
+*.mrb
+*.mrml
+*.nii
+*.nii.gz
+*.dcm
+*.mp4
+*.partial
