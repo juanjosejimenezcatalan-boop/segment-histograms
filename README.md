@@ -1,5 +1,7 @@
 # Segment Histograms for 3D Slicer
 
+Project author: **Juan José Jiménez Catalán**.
+
 Compare voxel-intensity distributions inside one or more segmentation masks without leaving 3D Slicer. The module plots all selected regions using the same intensity bins. You can compare voxel counts or percentages and export both to CSV.
 
 [Watch the 68-second demo](docs/Segment-Histograms-demo-EN.mp4) · [Installation and method guide (PDF)](docs/Segment-Histograms-Documentation-EN.pdf)

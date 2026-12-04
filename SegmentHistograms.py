@@ -20,7 +20,7 @@ class SegmentHistograms(ScriptedLoadableModule):
         super().__init__(parent)
         parent.title = "Segment Histograms"
         parent.categories = ["Quantification"]
-        parent.contributors = ["Juanjo Jiménez"]
+        parent.contributors = ["Juan José Jiménez Catalán"]
         parent.helpText = (
             "Compare intensity distributions over one or more segments in a scalar volume. "
             "For research and portfolio demonstrations, not clinical use."
