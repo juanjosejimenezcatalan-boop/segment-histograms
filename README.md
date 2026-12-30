@@ -8,9 +8,15 @@ Compare voxel-intensity distributions inside one or more segmentation masks with
 
 ![Overlaid intensity histograms for two lung masks on public chest CT](docs/images/public-chest-histograms.png)
 
-## Why it exists
+## Product case study
 
-Getting a histogram from a segmented region is straightforward in Python; repeating it across several regions, keeping the bins consistent, and exporting numbers for inspection is harder to do by hand. This portfolio project puts that workflow behind a single panel. It is an exploratory tool, **not validated for clinical use**.
+**Which region has a greater share of high-intensity voxels?** In the synthetic demo, region A has four voxels in the upper bin and B has three. But A contains eight voxels in total and B only four. Switch to **Percent of segment** and B leads, 75% to 50%.
+
+For an imaging researcher comparing masks on one scan, the design challenge is to make both the interval and the denominator clear. The module uses shared bins, lets the user switch measures and exports both in one CSV. Editing a mask disables export until the comparison is regenerated.
+
+[Read the product decisions, acceptance criteria and test results](docs/product-case-study.md)
+
+This independent portfolio project supports exploratory analysis. **It has not been validated for clinical use.**
 
 ## Start here
 
@@ -34,7 +40,7 @@ To run your own comparison, select a scalar intensity volume, a segmentation and
 ## Validation
 
 - **Linux:** checked using the 3D Slicer 5.12.4 application, including module loading, synthetic data, public CT, mask alignment and CSV export.
-- **macOS:** the public chest CT demo for v0.3.0 was confirmed by a hands-on test on the author’s Mac. Windows has not been tested.
+- **macOS:** both the synthetic and public chest CT integration tests passed in 3D Slicer 5.12.4. The author also tested the v0.3.0 chest CT demo manually. Windows has not been tested.
 - Standalone Python tests use NumPy (install with `python -m pip install -r requirements-dev.txt`): `python -m unittest discover -s tests -p 'test_*.py' -v`. The app-level test commands and expected results are in [Usage and verification](docs/usage-and-verification.md).
 
 Built on 3D Slicer's [public histogram recipe](https://github.com/Slicer/Slicer/blob/main/Docs/developer_guide/script_repository/segmentations.md#get-histogram-of-a-segmented-region) and public APIs. The application-specific UI and testing in this repository implement the project workflow; the sample-data providers retain their own attribution and terms.
